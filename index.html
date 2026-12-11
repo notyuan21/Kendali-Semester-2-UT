@@ -753,11 +753,12 @@ function renderFinal(){
    +'<p class="muted small-t" style="margin:0">Sumber: <a href="https://www.ut.ac.id/wp-content/uploads/2025/01/Registrasi-Pembelajaran-dan-Pengujian_compressed.pdf" target="_blank" rel="noopener">Registrasi, Pembelajaran, dan Pengujian UT</a> dan <a href="https://www.ut.ac.id/wp-content/uploads/2026/05/WT-3.1_DISKUSI_DAN_TUGAS_TUTON_20252_12022026.pdf" target="_blank" rel="noopener">Diskusi dan Tugas Tuton UT</a>. Bobot 30:70 cocok dengan nilai akhir PIH semester 1-mu.</p></div>';
 }
 function jenisOpts(ses){return '<option value="ab">Absensi</option><option value="dis">'+(TGS.indexOf(+ses)>=0?'Tugas':'Diskusi')+'</option>'}
+function nowLocal(){var d=new Date(),p=function(n){return String(n).padStart(2,'0')};return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+'T'+p(d.getHours())+':'+p(d.getMinutes())}
 function syncForm(){
   var cid=$('#tt-course').value,ses=+$('#tt-ses').value,jn=$('#tt-jenis').value;
   var t=findTut(cid,ses,jn);
   $('#fg-nilai').hidden=(jn==='ab');$('#fg-hadir').hidden=(jn!=='ab');
-  $('#tt-due').value=t&&t.due?t.due:'';
+  $('#tt-due').value=t&&t.due?t.due:nowLocal();
   $('#tt-nilai').value=t&&hasNilai(t)?t.nilai:'';
   $('#tt-hadir').checked=!!(t&&hasNilai(t)&&+t.nilai>0);
   $('#tt-add').textContent=t?'Perbarui':'Tambahkan';
